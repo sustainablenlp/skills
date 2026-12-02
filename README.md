@@ -7,7 +7,7 @@ Reusable skills for Claude Code and OpenAI Codex.
 Install every skill from this repository into the current project for both agents with one command:
 
 ```sh
-npx skills add BrandonLiang/skills --skill '*' --agent claude-code codex --yes
+npx skills add sustainablenlp/skills --skill '*' --agent claude-code codex --yes
 ```
 
 The Skills CLI creates agent-readable links in the project. Claude Code uses `.claude/skills/`; Codex uses `.agents/skills/`. Keep the generated `skills-lock.json` with your project if you want the installation to be reproducible for teammates. See the [Skills CLI reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) for all options.
@@ -34,7 +34,7 @@ The CLI checks the recorded source and downloads changed skill contents. Re-run 
 
 Start Claude Code or Codex in the project after installation. Ask the agent to use an installed skill by name, or use the agent's skill picker/command where available. The root [`CLAUDE.md`](CLAUDE.md) and [`AGENTS.md`](AGENTS.md) describe how each agent should discover and follow repository skills.
 
-**Claude Code note:** Claude Code may also provide a built-in `/code-review`. Installing this repository's skill under the same name can shadow that command. If you need both, install this skill under a distinct name with `npx skills add BrandonLiang/skills --skill code-review --rename repo-code-review --agent claude-code --yes`, or install it only for Codex.
+**Claude Code note:** Claude Code may also provide a built-in `/code-review`. Installing this repository's skill under the same name can shadow that command. If you need both, install this skill under a distinct name with `npx skills add sustainablenlp/skills --skill code-review --rename repo-code-review --agent claude-code --yes`, or install it only for Codex.
 
 ## Developing this repository
 

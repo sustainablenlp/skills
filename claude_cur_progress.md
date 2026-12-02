@@ -1,14 +1,13 @@
 # Progress
 
-- `codex/skill-install-docs`: installation/update README, `CLAUDE.md`, and `AGENTS.md` committed.
-- `codex/code-review-skill`: initial `skills/code-review/SKILL.md` drafted and ready to commit.
+- Repository ownership has been transferred to `sustainablenlp`.
+- README install and Claude Code rename commands now reference `sustainablenlp/skills`.
 
 ## Design decisions
 
-- Use Vercel's Skills CLI to install and update skills for Claude Code and Codex.
-- Report only actionable, substantiated findings with locations in changed lines.
-- Do not edit code as part of a review unless separately requested.
+- Use `sustainablenlp/skills` as the canonical repository path in installation documentation.
+- The configured `origin` remote already points to `git@github.com:sustainablenlp/skills.git`.
 
 ## TODO
 
-- Commit and inspect both branches. The branches remain local; no pull requests have been opened.
+- No further owner-reference changes found. The documentation changes are on `new_org` and ready for review or commit.
