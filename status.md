@@ -2,19 +2,17 @@
 
 ## Current state
 
-- Created `codex/skill-install-docs` with one-command installation and update instructions for Claude Code and Codex, plus their instruction files.
-- Created `codex/code-review-skill` from `main` with the initial `code-review` skill.
+- The repository is on the `new_org` branch after its ownership transfer to `sustainablenlp`.
+- The README install examples now use the `sustainablenlp/skills` repository path.
 
 ## Active work
 
-- The two local branches are being reviewed and committed; no pull requests have been opened.
+- No active code changes; the owner-reference scan is complete.
 
 ## Next steps
 
-- Review the committed diffs and share the branch names for publishing or PR creation.
+- Review or commit the documentation changes on `new_org` as desired.
 
 ## Key decisions
 
-- Use the Skills CLI (`npx skills`) for install and update behavior.
-- Use `AGENTS.md` as the Codex instruction filename and `CLAUDE.md` for Claude Code.
-- Keep code review advisory, evidence-based, and focused on changed lines.
+- Keep the remote repository path as `sustainablenlp/skills` in public install instructions.
