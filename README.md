@@ -39,3 +39,8 @@ Start Claude Code or Codex in the project after installation. Ask the agent to u
 ## Developing this repository
 
 Each skill lives in its own directory under `skills/` and must include a `SKILL.md` with `name` and `description` frontmatter. The Skills CLI discovers these files when installing the repository.
+
+## Archive of helpful public skills & plugins
+- https://github.com/mattpocock/skills
+- https://github.com/obra/superpowers
+- https://github.com/affaan-m/ecc
