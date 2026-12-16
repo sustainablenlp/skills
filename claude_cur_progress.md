@@ -11,4 +11,5 @@
 
 ## TODO
 
-- Commit the symlink layout, README installation instructions, and `cookiecutter` skill together.
+- The symlink layout, README installation instructions, and `cookiecutter` skill are committed together.
+- The user's independent `.gitignore` change remains staged separately.

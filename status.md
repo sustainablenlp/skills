@@ -2,8 +2,8 @@
 
 ## Current state
 
-- `.agents/skills/` and `.claude/skills/` both symlink directly to `../skills`.
-- Both agent paths expose the canonical `code-review` and `cookiecutter` skill directories.
+- Commit contains directory symlinks from `.agents/skills/` and `.claude/skills/` to `../skills`.
+- README lists `code-review` and `cookiecutter` with all-skill and individual install commands.
 
 ## Active work
 
@@ -11,7 +11,7 @@
 
 ## Next steps
 
-- Review or commit the symlink and README changes as desired.
+- Push the current branch if these changes should be published.
 
 ## Key decisions
 
