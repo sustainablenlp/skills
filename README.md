@@ -12,7 +12,21 @@ npx skills add sustainablenlp/skills --skill '*' --agent claude-code codex --yes
 
 The Skills CLI creates agent-readable links in the project. Claude Code uses `.claude/skills/`; Codex uses `.agents/skills/`. Keep the generated `skills-lock.json` with your project if you want the installation to be reproducible for teammates. See the [Skills CLI reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) for all options.
 
+In this repository, both `.agents/skills/` and `.claude/skills/` are directory symlinks to `skills/`. Add each skill only under `skills/<name>/` so both agents see the same canonical files.
+
 To install only one skill, replace `'*'` with its directory name, for example `--skill code-review`.
+
+### Available skills
+
+- `code-review` — review a change for concrete correctness, security, and requirement gaps.
+- `cookiecutter` — bootstrap Python project Makefile workflows and guide clear module boundaries.
+
+Install one skill for both agents with its name:
+
+```sh
+npx skills add sustainablenlp/skills --skill code-review --agent claude-code codex --yes
+npx skills add sustainablenlp/skills --skill cookiecutter --agent claude-code codex --yes
+```
 
 ## Update
 
@@ -22,10 +36,10 @@ From the project where the skills were installed, update them with:
 npx skills update --yes
 ```
 
-To update only this repository's skills in a project containing other managed skills, list the desired skill names:
+To update only selected skills in a project containing other managed skills, list their names:
 
 ```sh
-npx skills update code-review --yes
+npx skills update code-review cookiecutter --yes
 ```
 
 The CLI checks the recorded source and downloads changed skill contents. Re-run the install command above to add skills introduced in a later release.

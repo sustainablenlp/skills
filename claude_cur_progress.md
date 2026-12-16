@@ -1,13 +1,14 @@
 # Progress
 
-- Repository ownership has been transferred to `sustainablenlp`.
-- README install and Claude Code rename commands now reference `sustainablenlp/skills`.
+- `.agents/skills/` and `.claude/skills/` now both symlink directly to `../skills`.
+- The README now lists `code-review` and `cookiecutter` and shows commands to install either or both.
+- The staged `.gitignore` change is independent and should stay out of this commit.
 
 ## Design decisions
 
-- Use `sustainablenlp/skills` as the canonical repository path in installation documentation.
-- The configured `origin` remote already points to `git@github.com:sustainablenlp/skills.git`.
+- `skills/` is the canonical source of all repository skills.
+- Both agent skill directories should resolve directly to `../skills`.
 
 ## TODO
 
-- No further owner-reference changes found. The documentation changes are on `new_org` and ready for review or commit.
+- Commit the symlink layout, README installation instructions, and `cookiecutter` skill together.
