@@ -1,0 +1,90 @@
+name: Deploy application
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Test application
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          # Match a supported project version from pyproject.toml.
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Run tests
+        run: make tests
+
+  build:
+    name: Build deployable artifact
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build release artifact
+        run: ./scripts/build-release.sh
+
+      - name: Upload release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: application-release
+          path: release-artifact/
+          if-no-files-found: error
+
+  deploy-dev:
+    name: Deploy to Dev
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: development
+    steps:
+      - name: Download release artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: application-release
+          path: release-artifact/
+
+      - name: Deploy to Dev
+        run: ./scripts/deploy.sh development release-artifact/
+
+  deploy-prod:
+    name: Promote to Prod
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: deploy-dev
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+    steps:
+      - name: Download the same release artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: application-release
+          path: release-artifact/
+
+      - name: Deploy to Prod
+        run: ./scripts/deploy.sh production release-artifact/

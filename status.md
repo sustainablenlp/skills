@@ -2,17 +2,17 @@
 
 ## Current state
 
-- The repository is on the `new_org` branch after its ownership transfer to `sustainablenlp`.
-- The README install examples now use the `sustainablenlp/skills` repository path.
+- `cookiecutter` distinguishes PyPI release workflows for libraries from Dev-to-Prod deployment workflows for applications.
+- The README states these are normally mutually exclusive, with both reserved for monorepos containing both deliverable types.
 
 ## Active work
 
-- No active code changes; the owner-reference scan is complete.
+- No active changes; the skill, templates, and README guidance are updated.
 
 ## Next steps
 
-- Review or commit the documentation changes on `new_org` as desired.
+- Review or commit the workflow scope clarification on `codex/cookiecutter-skill` when ready.
 
 ## Key decisions
 
-- Keep the remote repository path as `sustainablenlp/skills` in public install instructions.
+- Keep `skills/` as the single source of truth for each skill and adapt workflow templates to each target application's release model.

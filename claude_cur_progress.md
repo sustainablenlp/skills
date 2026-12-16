@@ -1,13 +1,17 @@
 # Progress
 
-- Repository ownership has been transferred to `sustainablenlp`.
-- README install and Claude Code rename commands now reference `sustainablenlp/skills`.
+- `.agents/skills/` and `.claude/skills/` now both symlink directly to `../skills`.
+- The README now lists `code-review` and `cookiecutter` and shows commands to install either or both.
+- The staged `.gitignore` change is independent and should stay out of this commit.
+- Cookiecutter now has CI, PyPI release, and application Dev-to-Prod workflow templates.
+- PyPI release applies to libraries; Dev-to-Prod applies to applications. Combining them is for monorepos with both kinds of deliverables.
 
 ## Design decisions
 
-- Use `sustainablenlp/skills` as the canonical repository path in installation documentation.
-- The configured `origin` remote already points to `git@github.com:sustainablenlp/skills.git`.
+- `skills/` is the canonical source of all repository skills.
+- Both agent skill directories should resolve directly to `../skills`.
 
 ## TODO
 
-- No further owner-reference changes found. The documentation changes are on `new_org` and ready for review or commit.
+- Apply the appropriate workflow template to a target project by replacing sample build and release settings with that repo's configuration.
+- Review or commit the release scope clarification on `codex/cookiecutter-skill` when ready.
