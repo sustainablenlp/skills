@@ -19,7 +19,7 @@ To install only one skill, replace `'*'` with its directory name, for example `-
 ### Available skills
 
 - `code-review` — review a change for concrete correctness, security, and requirement gaps.
-- `cookiecutter` — bootstrap Python project Makefile workflows and guide clear module boundaries.
+- `cookiecutter` — bootstrap Python Makefile commands and CI, then choose PyPI releases for libraries or Dev-to-Prod deployment for applications. These release paths are normally alternatives; use both only for a monorepo with both kinds of deliverables.
 
 Install one skill for both agents with its name:
 
