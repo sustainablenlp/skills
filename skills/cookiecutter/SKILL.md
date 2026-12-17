@@ -47,7 +47,7 @@ and CI. Follow an existing automated release policy when the project has one.
 - Use Make variables such as `PYTHON`, `VENV`, and `VENV_PYTHON` so contributors can override the interpreter and environment path.
 - Ensure dependency resolution always follows environment creation and all operational targets follow both setup steps.
 - Document the Make commands and note that generated `.venv` contents should not be committed.
-- When adding `make release`, add the release instructions to the target repository's README. Tell maintainers to run `make release` and choose a version bump before reviewing, committing, and merging the release preparation changes. Document when to push the matching tag to publish.
+- When adding `make release`, add the release instructions to the target repository's README. Tell maintainers to run `make release`, choose a version bump, and enter a commit message. Explain how to review and merge the generated commit, then when to push the matching tag to publish.
 - If a target is added for tests, ensure the configured test discovery path exists and the target reports test failures through Make's exit status.
 - Add GitHub Actions workflows when the project needs CI or releases. Start from `templates/.github/workflows/ci.yml` and `templates/.github/workflows/release.yml`, then adapt the Python versions, Make target, build backend, package version source, package name, and release destination to the target project.
 - Keep CI triggers limited to pushes and pull requests, grant only `contents: read`, and cancel superseded runs for the same ref. Run the same documented Make test target in CI that contributors use locally.
