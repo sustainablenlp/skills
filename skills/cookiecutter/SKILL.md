@@ -39,6 +39,14 @@ use [Interactive release preparation](references/interactive-release-preparation
 to add a local `make release` command. Keep it separate from default targets
 and CI. Follow an existing automated release policy when the project has one.
 
+## Optional: automatic patch releases
+
+When maintainers explicitly authorize a release bot to commit version changes
+directly to the default branch after CI, apply the
+[automatic patch release pattern](references/automatic-patch-releases.md).
+Preserve the interactive path for deliberate version bumps and publish those
+versions as prepared.
+
 ## Implementation checklist
 
 - Read the project README and existing config to identify the correct Python executable, supported Python range, test command, and app entry point.
