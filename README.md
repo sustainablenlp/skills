@@ -58,3 +58,5 @@ Each skill lives in its own directory under `skills/` and must include a `SKILL.
 - https://github.com/mattpocock/skills
 - https://github.com/obra/superpowers
 - https://github.com/affaan-m/ecc
+- https://github.com/janestreet/agent_skills: socratic-tutor
+- https://github.com/DietrichGebert/ponytail: Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.
